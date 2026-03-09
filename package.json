@@ -1,0 +1,55 @@
+{
+  "name": "md2pdf",
+  "version": "1.0.0",
+  "description": "A lightweight CLI tool to convert Markdown files into styled PDF documents",
+  "main": "src/index.js",
+  "bin": {
+    "md2pdf": "src/index.js"
+  },
+  "files": [
+    "src/",
+    "config/",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "jest",
+    "build": "echo 'No build step required for this project'"
+  },
+  "keywords": [
+    "markdown",
+    "pdf",
+    "cli",
+    "converter",
+    "md2pdf",
+    "markdown-to-pdf",
+    "documentation",
+    "generator"
+  ],
+  "author": "",
+  "license": "MIT",
+  "homepage": "https://github.com/yourusername/md2pdf#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/md2pdf.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/md2pdf/issues"
+  },
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "fs-extra": "^11.1.0",
+    "marked": "^4.2.12",
+    "puppeteer-core": "^21.11.0",
+    "yargs": "^17.7.1"
+  },
+  "devDependencies": {
+    "jest": "^29.4.3"
+  },
+  "notes": {
+    "security": "Known vulnerabilities in tar-fs and ws (transitive dependencies via puppeteer-core). These affect @puppeteer/browsers download functionality, not PDF generation. Risk is LOW for CLI usage. To fully resolve, upgrade to puppeteer-core@24+ (breaking API changes)."
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

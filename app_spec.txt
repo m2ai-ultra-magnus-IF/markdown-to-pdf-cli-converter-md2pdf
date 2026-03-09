@@ -1,0 +1,180 @@
+# Markdown to PDF CLI Converter: md2pdf - App Specification
+
+---
+
+## Overview
+
+The `md2pdf` command-line tool provides a straightforward method for developers and technical writers to convert Markdown files into styled PDF documents. This addresses the common need to share documentation, READMEs, and other technical content in a universally accessible and visually consistent format. The tool focuses on simplicity and ease of use, allowing users to quickly generate PDFs with minimal configuration. 
+
+The core value proposition lies in its lightweight design and command-line interface, which integrates seamlessly into existing development workflows. `md2pdf` eliminates the need for complex document processing tools or manual formatting, streamlining the process of creating presentable PDF documents from Markdown source files. The MVP aims to provide basic styling options and a user-friendly experience for converting Markdown to PDF.
+
+**Problem Statement**: Developers and technical writers frequently need to share Markdown-formatted documentation, such as README files or technical specifications, in a standardized PDF format. Existing solutions often involve complex configuration, manual formatting adjustments, or reliance on external services. This tool addresses the need for a simple, fast, and local solution to generate styled PDFs directly from the command line, thereby improving efficiency and ensuring consistent document presentation.
+
+**Market Context**: The market for document conversion tools is crowded, but a simple, developer-focused Markdown to PDF CLI tool can carve out a niche by prioritizing ease of use and integration into existing workflows. Competitors include online Markdown to PDF converters, desktop applications like Typora, and general-purpose document conversion tools. `md2pdf` can differentiate itself by focusing on being a lightweight, offline, and command-line-driven solution tailored specifically for developers who need to quickly generate PDFs of their documentation. Its success relies on a fast and reliable conversion process, good default styling, and minimal configuration.
+
+---
+
+## Tech Stack
+
+- Node.js 16+
+- marked
+- puppeteer-core
+- yargs
+
+---
+
+## Architecture
+
+# md2pdf CLI Converter - MVP Blueprint
+
+## Architecture Overview
+
+The `md2pdf` tool follows a simple, single-process command-line architecture built around a pipeline pattern. The application consists of a CLI entry point that orchestrates three core processing stages: Markdown parsing, HTML generation with styling, and PDF rendering. All components run in-process with no external dependencies beyond the file system, making it lightweight and portable.
+
+The tool operates as a stateless converter that reads input files, applies transformations through a linear processing pipeline, and outputs PDF files. Configuration is handled through command-line flags and optional configuration files, with sensible defaults to minimize setup overhead.
+
+## Key Components
+
+**CLI Interface (`cli.js`)**
+Entry point handling command-line arguments, file validation, and error messaging. Supports basic flags for input/output paths, styling options, and help text. Uses a simple argument parser to maintain minimal dependencies.
+
+**Markdown Parser (`parser.js`)**
+Converts Markdown text to an intermediate representation using a lightweight Markdown parsing library. Handles standard Markdown syntax including headers, lists, code blocks, tables, and links. Maintains document structure for consistent styling application.
+
+**Style Engine (`styles.js`)**
+Manages CSS styling for the converted HTML, including default themes and basic customization options. Contains pre-built stylesheets for different document types (technical docs, reports, simple). Allows custom CSS file injection for advanced users.
+
+**HTML Generator (`html.js`)**
+Transforms parsed Markdown into well-formed HTML with proper styling hooks. Injects CSS styles and handles document metadata (title, author, date). Creates print-optimized HTML structure suitable for PDF conversion.
+
+**PDF Renderer (`pdf.js`)**
+Converts styled HTML to PDF using a headless browser engine. Handles page formatting, margins, headers/footers, and print-specific optimizations. Manages temporary file cleanup and output validation.
+
+**Configuration Manager (`config.js`)**
+Loads and validates configuration from command-line arguments and optional config files. Provides default settings and validates user inputs. Supports JSON configuration files for repeated use cases.
+
+## Tech Stack
+
+**Runtime:** Node.js (v16+) for cross-platform compatibility and rich ecosystem
+
+**Core Dependencies:**
+- `marked` - Fast Markdown parser with extensive syntax support
+- `puppeteer-core` - Headless Chrome for HTML to PDF conversion
+- `yargs` - Command-line argument parsing with built-in help generation
+
+**Optional Dependencies:**
+- `fs-extra` - Enhanced file system operations
+- `chalk` - Terminal output coloring for better UX
+
+**Styling:** Custom CSS templates with CSS Grid/Flexbox for responsive layouts. Pre-built themes targeting technical documentation, academic papers, and business reports.
+
+This minimal stack avoids heavy frameworks while providing robust functionality. The total dependency footprint remains small, and the tool can run offline without external services.
+
+## Implementation Phases
+
+### Phase 1: Core Conversion Engine (Week 1)
+Build the fundamental conversion pipeline from Markdown to PDF. Implement the CLI interface with basic argument handling for input/output file specification. Create the Markdown parser integration and HTML generator with minimal styling. Set up PDF rendering with Puppeteer using default browser print styles.
+
+Focus on the happy path: single file input, single file output, with basic error handling for missing files or invalid Markdown. Include simple CSS for readable document formatting with proper typography, margins, and code block styling.
+
+Deliverable: Working CLI that converts basic Markdown files to styled PDFs with `md2pdf input.md output.pdf` command.
+
+### Phase 2: Styling and Configuration (Week 2)
+Enhance the style engine with multiple pre-built themes and custom CSS support. Implement the configuration manager to handle command-line options for theme selection, page formatting (margins, paper size), and custom CSS file injection.
+
+Add support for common Markdown extensions like tables, syntax highlighting for code blocks, and proper handling of images and links. Include basic document metadata extraction from Markdown frontmatter.
+
+Create comprehensive CLI help documentation and error messaging. Add input validation for supported file types and output path verification.
+
+### Phase 3: Polish and Package (Days 2-3)
+Package the application for distribution via npm with proper executable binaries. Add comprehensive error handling, progress indicators for large files, and batch processing support for multiple input files.
+
+Create detailed README documentation with usage examples, configuration options, and troubleshooting guides. Implement basic unit tests for core conversion functions and integration tests for CLI workflows.
+
+Deliverable: Production-ready CLI tool distributable via npm with complete documentation and reliable error handling.
+
+---
+
+## Core Features (5 total)
+
+### Feature 1: Key Components
+**Description**: **CLI Interface (`cli.js`)**
+Entry point handling command-line arguments, file validation, and error messaging. Supports basic flags for input/output paths, styling options, and help text. Uses a simple argument parser to maintain minimal dependencies.
+
+**Test Steps**:
+1. Verify the feature works as described
+2. Check for edge cases and error handling
+
+### Feature 2: Implementation Phases
+**Description**: 
+
+**Test Steps**:
+1. Verify the feature works as described
+2. Check for edge cases and error handling
+
+### Feature 3: Phase 1: Core Conversion Engine (Week 1)
+**Description**: Build the fundamental conversion pipeline from Markdown to PDF. Implement the CLI interface with basic argument handling for input/output file specification. Create the Markdown parser integration and HTML generator with minimal styling. Set up PDF rendering with Puppeteer using default browser print styles.
+
+**Test Steps**:
+1. Verify the feature works as described
+2. Check for edge cases and error handling
+
+### Feature 4: Phase 2: Styling and Configuration (Week 2)
+**Description**: Enhance the style engine with multiple pre-built themes and custom CSS support. Implement the configuration manager to handle command-line options for theme selection, page formatting (margins, paper size), and custom CSS file injection.
+
+**Test Steps**:
+1. Verify the feature works as described
+2. Check for edge cases and error handling
+
+### Feature 5: Phase 3: Polish and Package (Days 2-3)
+**Description**: Package the application for distribution via npm with proper executable binaries. Add comprehensive error handling, progress indicators for large files, and batch processing support for multiple input files.
+
+**Test Steps**:
+1. Verify the feature works as described
+2. Check for edge cases and error handling
+
+
+---
+
+## File Structure
+
+```
+# src
+  src/index.js
+  src/converter.js
+  src/cli.js
+  src/templates.js
+  src/utils.js
+# tests
+  tests/converter.test.js
+  tests/cli.test.js
+  tests/utils.test.js
+# docs
+  docs/README.md
+  docs/usage.md
+# config
+  package.json
+  .env.example
+  .gitignore
+  jest.config.js
+```
+
+---
+
+## Success Criteria
+
+1. Key Components works as specified
+2. Implementation Phases works as specified
+3. Phase 1: Core Conversion Engine (Week 1) works as specified
+4. Phase 2: Styling and Configuration (Week 2) works as specified
+5. Phase 3: Polish and Package (Days 2-3) works as specified
+6. No console errors in normal usage
+7. App runs and serves correctly via init.sh
+
+---
+
+## Constraints & Notes
+
+- This is an MVP — keep scope minimal and focused
+- Single developer, bounded build time
+- Estimated build effort: 32 hours

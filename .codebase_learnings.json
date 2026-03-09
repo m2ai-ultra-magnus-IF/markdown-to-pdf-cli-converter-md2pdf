@@ -1,0 +1,57 @@
+{
+  "project": "md2pdf CLI Converter",
+  "last_updated": "2026-03-09",
+  "codebase_patterns": {
+    "framework": "Node.js CLI with CommonJS modules",
+    "file_structure": {
+      "src/index.js": "Entry point with #!/usr/bin/env node shebang",
+      "src/cli.js": "Yargs-based CLI argument parsing, runCLI() function",
+      "src/converter.js": "convert(inputPath, outputPath, options) async function",
+      "src/templates.js": "getTemplate(theme, content, options), escapeHtml(str)",
+      "src/utils.js": "validateInputFile, resolveOutputPath, loadCustomCSS, findChrome, formatError",
+      "tests/": "Jest test stubs with jest.config.js",
+      "docs/": "README.md and usage.md documentation"
+    },
+    "conventions": {
+      "module_system": "CommonJS (require/module.exports)",
+      "async_pattern": "async/await with try/finally for resource cleanup",
+      "error_handling": "throw Error() in utils, catch in cli.js and log with chalk",
+      "cli_library": "yargs with positional args and option flags",
+      "styling": "chalk for terminal colors",
+      "config_merging": "Layered config merging pattern - theme CSS → custom CSS → inline options",
+      "theme_storage": "Themes stored as embedded CSS strings in src/styles.js themes object",
+      "dry_run_mode": "Support --dry-run flag for testing without file output"
+    }
+  },
+  "security_patterns": {
+    "html_escaping": "Always use escapeHtml() for user-provided strings injected into HTML templates",
+    "command_execution": "Never use template strings with execSync; use allowlist validation",
+    "path_traversal": "Always validate user-provided file paths; enforce .pdf extension for output",
+    "puppeteer_sandbox": "Make --no-sandbox configurable via DISABLE_SANDBOX env var, not hardcoded",
+    "chrome_path": "Check CHROME_PATH env var before auto-discovering Chrome",
+    "resource_cleanup": "Use let browser = null; try { browser = launch() } finally { if (browser) close() }"
+  },
+  "common_mistakes_to_avoid": [
+    "Hard-coding version numbers - always read from package.json",
+    "Synchronous fs operations in async context - use async alternatives",
+    "Forgetting browser.close() in error paths - use finally block",
+    "Injecting user metadata into HTML without escapeHtml()",
+    "Using execSync with template strings for shell commands",
+    "Documenting env vars in .env.example but not implementing them",
+    "Wrapping errors without preserving original stack trace - use error.cause",
+    "DRY violations - loadCustomCSS belongs in utils.js, NOT styles.js (styles.js is for theme definitions)"
+  ],
+  "testing_patterns": {
+    "runner": "Jest with jest.config.js",
+    "test_command": "npm test",
+    "test_files": "tests/*.test.js pattern",
+    "coverage": "Stub tests pass but need real mocking for puppeteer and fs"
+  },
+  "dependencies": {
+    "marked": "Markdown parser - use marked.parse(text) for HTML output",
+    "puppeteer-core": "v21+ - needs executablePath, use findChrome() from utils.js",
+    "yargs": "CLI parser - use .positional() for positional args, .option() for flags",
+    "chalk": "Terminal colors - chalk.red(), chalk.green(), chalk.bold()",
+    "fs-extra": "Enhanced fs - use instead of built-in fs for extra utilities"
+  }
+}

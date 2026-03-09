@@ -1,0 +1,9 @@
+{
+  "theme": "default",
+  "margin": "20mm",
+  "paperSize": "A4",
+  "headerFooter": false,
+  "gfm": true,
+  "tables": true,
+  "breaks": false
+}
